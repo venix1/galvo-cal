@@ -93,6 +93,29 @@ galvo-cal --help                  # Or: python galvo_cal.py --help
 
 ## Step-by-Step Calibration Guide
 
+### Step 0: Optional — Benchmark Existing Calibration (`showcase`)
+
+Before modifying any LightBurn settings, evaluate the laser's current accuracy (factory `.cor` or LightBurn 9-point) with a single-sheet concentric test target. This verifies whether recalibration is needed and establishes a baseline scan for before/after comparison in Step 9:
+
+```bash
+# 1. Generate a single-sheet concentric test target (220x160 mm fits Letter/A4;
+#    adjust WxH to fit smaller lenses, e.g. --showcase 140x140):
+uv run galvo_cal.py generate --showcase 220x160
+
+# 2. Burn onto matte black cardstock (registered parallel to the bed as in Step 8
+#    to also measure bed rotation, or pass --align shape to score lens geometry only),
+#    scan at 600 DPI, and run:
+uv run galvo_cal.py showcase \
+  --svg showcase_220x160mm.svg \
+  --scan baseline_burn.png \
+  --label "Current Calibration" \
+  --out baseline_overlay.jpg
+```
+
+`showcase` accepts a single `--scan` and outputs an annotated overlay image (`baseline_overlay.jpg`, with a clean sanitized background by default) alongside a full accuracy table (Mean, RMS, P95, Max, `<= 0.5 mm %`, Bed Angle, Measured Size, and Shape-Only Mean).
+
+---
+
 ### Step 1: Generate Calibration Target SVGs
 
 ```bash
@@ -305,20 +328,20 @@ uv run galvo_cal.py calibrate --field-size 250 \
 
 ---
 
-### Step 9: Optional — Run a Concentric Benchmark (`showcase`)
+### Step 9: Optional — Compare Before & After Profiles (`showcase`)
 
-Evaluate and compare multiple calibration profiles side-by-side (or in a 2×2 grid) on a single Letter/A4 sheet:
+Re-run `showcase` with the baseline scan from Step 0 alongside the final calibrated burn (or multiple profiles) to generate a side-by-side or 2×2 comparison sheet:
 
 ```bash
 # 220x160 mm keeps large distortions inside Letter/A4 with screw-pinning clearance:
 uv run galvo_cal.py generate --showcase 220x160
 
-# Press each cardstock sheet flush against two parallel bed screws, burn each profile, scan, and run:
+# Register each cardstock sheet parallel to the bed, burn each profile, scan, and run:
 uv run galvo_cal.py showcase \
   --svg showcase_220x160mm.svg \
-  --scan s_factory.png  --label "Factory Default" \
-  --scan s_9point.png   --label "LightBurn 9-Point" \
-  --scan s_galvo-cal.png --label "Galvo-Cal Aligned" \
+  --scan s_factory.png    --label "Factory Default" \
+  --scan s_9point.png     --label "LightBurn 9-Point" \
+  --scan s_calibrated.png --label "Galvo-Cal Aligned" \
   --out comparison_3way.jpg
 ```
 
