@@ -1,0 +1,15 @@
+[project]
+name = "galvo-cal"
+version = "0.1.0"
+description = "Flatbed-scanner empirical galvo lens calibration toolkit for LightBurn (.cor)"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "opencv-python>=4.8",
+    "scipy>=1.11",
+]
+
+[project.scripts]
+galvo-cal = "galvo_cal:main"
