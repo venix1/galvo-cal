@@ -275,6 +275,8 @@ Galvo heads mounted with countersunk bolts often sit `0.5°–1.5°` rotated rel
 
 Rotation detection requires placing the cardstock sheet **parallel to the bed** during burning. On a ComMarker (or any worktable with a tapped mounting hole grid), a straightforward method is to thread **two screws into the same row of holes** and press a straight factory-cut cardstock edge flush against them. The exact registration method does not matter — any straight fence, L-square, rail, or jig aligned parallel to the bed works equally well.
 
+Before lifting the burned sheet off the bed, **mark the bottom-right corner with low-tack painters/masking tape** (the same as in Step 4) so `rotate` can determine the sheet's orientation on the scanner glass. (If no tape is detected, pass `--br-corner BR|BL|TL|TR` manually.)
+
 ![Bed-to-Beam Rotation Alignment Setup](docs/images/bed_rotation_setup.svg)
 
 ```bash
@@ -283,7 +285,8 @@ uv run galvo_cal.py generate --rotation 200
 
 # 2. Register a single black cardstock sheet parallel to the bed (e.g., flush
 #    against two screws in the same bed row), center and burn
-#    rotation_200mm_cross.svg, scan it, and measure:
+#    rotation_200mm_cross.svg, tape the bottom-right corner before lifting,
+#    scan at 600 DPI, and measure:
 uv run galvo_cal.py rotate \
   --scan rotation_200mm_scan.png \
   --out-angle bed_rotation.json

@@ -133,6 +133,9 @@
 
   <!-- Flush bed reference edge -->
   <line x1="94" y1="403" x2="554" y2="403" stroke="#3fb950" stroke-width="2" stroke-dasharray="6,4"/>
+  <!-- Bottom-right painters tape orientation marker -->
+  <polygon points="502,403 530,375 530,403" fill="#2563eb" stroke="#93c5fd" stroke-width="1.2" opacity="0.92"/>
+  <text x="524" y="366" fill="#93c5fd" font-size="10.5" font-weight="600" text-anchor="end">BR tape</text>
   <line x1="272.0" y1="373" x2="272.0" y2="398" stroke="#3fb950" stroke-width="2" marker-end="url(#arrowGreen)"/>
   <line x1="376.0" y1="373" x2="376.0" y2="398" stroke="#3fb950" stroke-width="2" marker-end="url(#arrowGreen)"/>
   <rect x="226.0" y="349" width="196" height="20" rx="4" fill="#161b22" opacity="0.92"/>
@@ -171,10 +174,10 @@
 
   <!-- Item 3 -->
   <path d="M 658 334 L 670 334 M 664 328 L 664 340" stroke="#f0f6fc" stroke-width="2.2" stroke-linecap="round"/>
-  <text x="680" y="338" fill="#f0f6fc" font-size="12.5" font-weight="600">3. Burn &amp; Scan Rotation Cross</text>
-  <text x="680" y="356" fill="#8b949e" font-size="11.5">Center and burn the rotation cross</text>
-  <text x="680" y="372" fill="#8b949e" font-size="11.5">SVG, then scan at 600 DPI with</text>
-  <text x="680" y="388" fill="#8b949e" font-size="11.5">white border visible all around.</text>
+  <text x="680" y="338" fill="#f0f6fc" font-size="12.5" font-weight="600">3. Burn, Tape BR &amp; Scan</text>
+  <text x="680" y="356" fill="#8b949e" font-size="11.5">Burn the rotation cross, tape the</text>
+  <text x="680" y="372" fill="#8b949e" font-size="11.5">bottom-right corner before lifting,</text>
+  <text x="680" y="388" fill="#8b949e" font-size="11.5">and scan at 600 DPI with border.</text>
 
   <!-- Item 4 -->
   <text x="659" y="426" fill="#f59e0b" font-size="15" font-weight="700">&#952;</text>
